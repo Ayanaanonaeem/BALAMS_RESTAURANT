@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BALAMS - Crispy Fried Chicken & Loaded Fries | Best Fast Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff8c00;
+            --primary-dark: #e67e00;
+            --primary-glow: rgba(255, 140, 0, 0.4);
+            --dark: #0a0a0a;
+            --dark-card: #111111;
+            --dark-light: #1a1a1a;
+            --text-gray: #cccccc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary-glow); }
+            50% { box-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary-glow); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 140, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            padding: 0.7rem 2rem;
+            background: rgba(0, 0, 0, 0.98);
+        }
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff8c00, #ffcc00);
+            transition: width 0.3s ease;
+        }
+        nav a:hover::before {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #ff8c00;
+        }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ff8c00;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,140,0,0.15) 0%, transparent 70%);
+            animation: rotateSlow 20s linear infinite;
+        }
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 12vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff8c00, #ffcc00, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-tagline {
+            font-size: 1.8rem;
+            font-weight: 600;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero-subheading {
+            font-size: 1.2rem;
+            color: #ff8c00;
+            margin: 1rem 0 2rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 2px solid #ff8c00;
+            background: transparent;
+            color: #ff8c00;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            color: #000;
+            border: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.5);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 140, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Today's Special Banner */
+        .special-banner {
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #000;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        /* Dishes Section */
+        .dishes {
+            padding: 5rem 2rem;
+            background: var(--dark);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 3rem;
+        }
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .dish-card {
+            background: linear-gradient(145deg, #111111, #0a0a0a);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+        .dish-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+        }
+        .dish-image {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .dish-card:hover .dish-image img {
+            transform: scale(1.1);
+        }
+        .dish-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+        .dish-info {
+            padding: 1.5rem;
+        }
+        .dish-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff8c00;
+            margin-bottom: 0.5rem;
+        }
+        .dish-desc {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .dish-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff8c00;
+        }
+        .order-icon {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: #ff8c00;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .dish-card:hover .order-icon {
+            transform: scale(1.2);
+            background: #ffcc00;
+        }
+
+        /* Why BALAMS */
+        .why-balams {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #0d0d0d, #111111);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 140, 0, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 140, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+        .feature:hover {
+            border-color: #ff8c00;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 140, 0, 0.2);
+        }
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        .feature h3 {
+            font-size: 1.3rem;
+            color: #ff8c00;
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            color: var(--text-gray);
+        }
+
+        /* Rating Section */
+        .rating-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #111111, #0a0a0a);
+        }
+        .stars {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff8c00;
+        }
+        .customer-count {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+        }
+
+        /* Location */
+        .location {
+            padding: 5rem 2rem;
+            background: var(--dark);
+        }
+        .location-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #111111, #0a0a0a);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+
+        /* Order Section */
+        .order-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #0d0d0d, #111111);
+        }
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .order-form {
+            background: linear-gradient(145deg, #111111, #0a0a0a);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            color: #ff8c00;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff8c00;
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.4);
+        }
+
+        /* Floating Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff8c00, #ffcc00);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            animation: pulseGlow 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: #111111;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid #ff8c00;
+        }
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h2 {
+            color: #ff8c00;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ff8c00;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+        .menu-item-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.3);
+        }
+        .menu-item-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        .menu-item-card .info {
+            padding: 1rem;
+        }
+        .menu-item-card h4 {
+            color: #ff8c00;
+        }
+
+        footer {
+            background: #000;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .social-links a {
+            color: #ff8c00;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: #ffcc00;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(0,0,0,0.98);
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+            nav.show { display: flex; }
+            .menu-toggle { display: block; }
+            .hero-tagline { font-size: 1.3rem; }
+            .dishes-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .btn { padding: 0.8rem 1.5rem; }
+            .floating-btn { width: 50px; height: 50px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">BALAMS</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dishes">Menu</a>
+        <a href="#why">Why Us</a>
+        <a href="#location">Location</a>
+        <a href="#order">Order</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+</header>
+
+
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>BALAMS</h1>
+        <p class="hero-tagline">Fry Chicken & Fries 🍗</p>
+        <p class="hero-subheading">🔥 Loaded Fries • Injected Breast • Linger Burger 🔥</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" id="orderNowBtn">🍔 Order Now</button>
+            <button class="btn btn-outline" id="viewMenuBtn">📖 View Full Menu</button>
+        </div>
+    </div>
+</section>
+
+<section class="dishes" id="dishes">
+    <h2 class="section-title">🔥 Our Signature Dishes 🔥</h2>
+    <div class="dishes-grid">
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Loaded Fries"></div>
+            <div class="dish-badge">Bestseller</div>
+            <div class="dish-info"><h3 class="dish-name">Loaded Fries</h3><p class="dish-desc">Crispy fries topped with cheese, special sauces & crispy chicken bits</p><p class="dish-price">$9.99</p></div>
+            <!-- <div class="order-icon"><i class="fas fa-shopping-cart"></i></div> -->
+        </div>
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1764018292116-003fd7d1a0ba?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW5qZWN0ZWQlMjBicm9hc3QlMjBmb29kfGVufDB8fDB8fHww" alt="Injected Breast"></div>
+            <div class="dish-badge">Juicy</div>
+            <div class="dish-info"><h3 class="dish-name">Injected Breast</h3><p class="dish-desc">Juicy chicken breast injected with secret spices & herbs</p><p class="dish-price">$11.99</p></div>
+            <!-- <div class="order-icon"><i class="fas fa-shopping-cart"></i></div> -->
+        </div>
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Linger Burger"></div>
+            <div class="dish-badge">New</div>
+            <div class="dish-info"><h3 class="dish-name">Linger Burger</h3><p class="dish-desc">Signature burger with layered flavors that linger</p><p class="dish-price">$10.99</p></div>
+            <!-- <div class="order-icon"><i class="fas fa-shopping-cart"></i></div> -->
+        </div>
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500" alt="Classic Combo"></div>
+            <div class="dish-badge">Combo</div>
+            <div class="dish-info"><h3 class="dish-name">Classic Combo</h3><p class="dish-desc">Crispy fried chicken + golden fries + coleslaw</p><p class="dish-price">$12.99</p></div>
+            <!-- <div class="order-icon"><i class="fas fa-shopping-cart"></i></div> -->
+        </div>
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500" alt="Classic Combo"></div>
+            <div class="dish-badge">Combo</div>
+            <div class="dish-info"><h3 class="dish-name">Classic Combo</h3><p class="dish-desc">Crispy fried chicken + golden fries + coleslaw</p><p class="dish-price">$12.99</p></div>
+            <!-- <div class="order-icon"><i class="fas fa-shopping-cart"></i></div> -->
+        </div>
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500" alt="Classic Combo"></div>
+            <div class="dish-badge">Combo</div>
+            <div class="dish-info"><h3 class="dish-name">Classic Combo</h3><p class="dish-desc">Crispy fried chicken + golden fries + coleslaw</p><p class="dish-price">$12.99</p></div>
+            <!-- <div class="order-icon"><i class="fas fa-shopping-cart"></i></div> -->
+        </div>
+    </div>
+</section>
+
+<section class="why-balams" id="why">
+    <h2 class="section-title">✨ Why Choose BALAMS? ✨</h2>
+    <div class="features-grid">
+        <div class="feature"><div class="feature-icon">🍗</div><h3>Fresh & Crispy</h3><p>Made fresh daily with premium quality chicken</p></div>
+        <div class="feature"><div class="feature-icon">🌶️</div><h3>Secret Spices</h3><p>Our exclusive 12-spice blend recipe</p></div>
+        <div class="feature"><div class="feature-icon">⚡</div><h3>Fast Delivery</h3><p>Hot & fresh delivery within 30 minutes</p></div>
+    </div>
+</section>
+
+<section class="rating-section">
+    <div class="stars">★★★★★</div>
+    <div class="rating-number">4.9</div>
+    <div class="customer-count">⭐ 2,500+ Happy Customers ⭐</div>
+</section>
+
+<section class="location" id="location">
+    <h2 class="section-title">📍 Find Us</h2>
+    <div class="location-card">
+        <p style="color:#ff8c00; font-size:1.2rem;">123 Food Street, Downtown, Your City</p>
+        <p style="margin:1rem 0;">🕒 Mon-Sun: 12:00 PM - 12:00 AM</p>
+        <p>📞 +1 (234) 567-8900</p>
+    </div>
+</section>
+
+<section class="order-section" id="order">
+    <div class="order-container">
+        <h2 class="section-title">🍽️ Place Your Order</h2>
+        <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:2rem;">
+            <button class="btn btn-primary" id="whatsappBtn"><i class="fab fa-whatsapp"></i> WhatsApp Order</button>
+            <button class="btn btn-outline" id="callBtn"><i class="fas fa-phone"></i> Call Us</button>
+        </div>
+        <form class="order-form" id="orderForm">
+            <div class="form-group"><label>Full Name</label><input type="text" id="name" required></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" required></div>
+            <div class="form-group"><label>Delivery Address</label><input type="text" id="address" required></div>
+            <div class="form-group"><label>Order Details</label><textarea id="details" placeholder="e.g., 2x Loaded Fries, 1x Linger Burger..."></textarea></div>
+            <button type="submit" class="submit-btn">✅ Confirm Order</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p>© 2026 BALAMS - Fry Chicken & Fries. All Rights Reserved. 🍗🍟</p>
+</footer>
+
+<button class="floating-btn" id="floatingBtn"><i class="fas fa-shopping-cart"></i></button>
+
+<div class="modal" id="menuModal">
+    <div class="modal-content">
+        <div class="modal-header"><h2>📋 Full Menu</h2><button class="close-btn" id="closeModal">&times;</button></div>
+        <div class="menu-grid">
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400" alt="Loaded Fries"><div class="info"><h4>Loaded Fries</h4><p>$9.99</p></div></div>
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1606755962773-d324e2a5a3a5?w=400" alt="Injected Breast"><div class="info"><h4>Injected Breast</h4><p>$11.99</p></div></div>
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Linger Burger"><div class="info"><h4>Linger Burger</h4><p>$10.99</p></div></div>
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400" alt="Combo"><div class="info"><h4>Classic Combo</h4><p>$12.99</p></div></div>
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400" alt="Combo"><div class="info"><h4>Classic Combo</h4><p>$12.99</p></div></div>
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400" alt="Combo"><div class="info"><h4>Classic Combo</h4><p>$12.99</p></div></div>
+            <div class="menu-item-card"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400" alt="Combo"><div class="info"><h4>Classic Combo</h4><p>$12.99</p></div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.querySelector('nav');
+    menuToggle.addEventListener('click', () => nav.classList.toggle('show'));
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Modal
+    const modal = document.getElementById('menuModal');
+    const viewMenuBtn = document.getElementById('viewMenuBtn');
+    const closeModal = document.getElementById('closeModal');
+    viewMenuBtn.onclick = () => modal.classList.add('show');
+    closeModal.onclick = () => modal.classList.remove('show');
+    modal.onclick = (e) => { if(e.target === modal) modal.classList.remove('show'); };
+
+    // Order buttons
+    const orderNow = document.getElementById('orderNowBtn');
+    const floatingBtn = document.getElementById('floatingBtn');
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const callBtn = document.getElementById('callBtn');
+
+    orderNow.onclick = () => document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    floatingBtn.onclick = () => window.open('https://wa.me/1234567890?text=Hi%20BALAMS!%20I%20want%20to%20order', '_blank');
+    whatsappBtn.onclick = () => window.open('https://wa.me/1234567890?text=Hi%20BALAMS!%20I%20want%20to%20order', '_blank');
+    callBtn.onclick = () => window.location.href = 'tel:+1234567890';
+
+    // Form submit
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert(`✅ Order Received!\nWe'll contact you shortly on ${document.getElementById('phone').value}`);
+        e.target.reset();
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.dish-card, .feature, .menu-item-card').forEach(el => {
+        el.classList.add('animate-on-scroll');
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>
